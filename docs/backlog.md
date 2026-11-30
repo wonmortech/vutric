@@ -16,6 +16,7 @@ Sources:
   - [vutric-arxitektura.html](research/vutric-arxitektura.html), the state on 2026-11-18
 - [original-brief.md](research/original-brief.md)
 - How the work is split between parallel sessions: [workstreams.md](workstreams.md)
+- Projects that ideas were taken from: [references.md](references.md)
 
 ## 0. Right now (closing spike 0.2)
 
@@ -202,7 +203,7 @@ Sources:
 - Dependabot PRs #2 and #3. They are open because of a startup failure; pollster 1.0 is an API break.
 - The design brief for the ADR-0007 screens. It is kept with the design references, outside the repo.
 
-## 12. Lessons from TwinDesk (ADR-0150, ideas only, clean-room)
+## 12. Lessons from TwinDesk (ADR-0150 accepted, ideas only, clean-room; sources in [references.md](references.md))
 
 | # | Item | Owner stream | Status |
 |---|---|---|---|
@@ -215,7 +216,7 @@ Sources:
 | TD7 | Pairing lockout (5 failures in 10 min), a per-address cap on unauthenticated connections, a timeout | W3 (S-series) | [ ] |
 | TD8 | Browser page: a local CA with nameConstraints (`.local`, private IPs), a `.local` name per device with alias probing, a PWA | W3 (C2, F16) | [ ] |
 | TD9 | Over USB, a local TCP-only relay when UDP cannot pass | W3 (R5, R5a) | [ ] |
-| TD-B1 | KVM: the pointer crosses the screen edge to another computer | owner decides | — |
-| TD-B2 | Handoff of a tab, video or document; the file path never leaves the device | owner decides | — |
+| TD10 | KVM: one mouse and keyboard across paired computers. The pointer crosses the screen edge; trusted only, off by default, no secure-desktop input, a shortcut back home, and recovery after a lost link or sleep/wake. Needs TD1 and TD2 | wire W3; Windows W2, Linux W4, macOS W5 | [ ] |
+| TD11 | Handoff: phase 1 is a tab URL and a video position; phase 2 is documents (own ADR). The file path never leaves the device, and reading the active tab is opt-in per app | wire W3; phone W1/W6; desktop W2/W4/W5 | [ ] |
 | TD-B3 | A mesh of three or more devices | owner decides | — |
 | TD-B4 | The phone as a UHID keyboard, so the phone's own layout applies | owner decides | — |

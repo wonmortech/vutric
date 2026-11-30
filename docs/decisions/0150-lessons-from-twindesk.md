@@ -1,6 +1,6 @@
 # ADR-0150: lessons from TwinDesk (ideas only, clean-room)
 
-Status: proposed (2026-11-30) · Stream: shared · Backlog: §12 TD1–TD9, TD-B1–TD-B4 · Builds on: ADR-0005, ADR-0007, ADR-0010, ADR-0050, ADR-0061, ADR-0075
+Status: accepted (2026-11-30, owner: "KVM va handoff ham kirsin") · Stream: shared · Backlog: §12 TD1–TD11, TD-B3–TD-B4 · Builds on: ADR-0005, ADR-0007, ADR-0010, ADR-0050, ADR-0061, ADR-0075 · Sources: [references.md](../references.md)
 
 ## Context
 
@@ -32,11 +32,11 @@ ADR-0010 §3. We read the source but did not run it, so its performance numbers 
 | 7 | **Pairing lockout** after 5 failures in 10 minutes, a limit on unauthenticated connections from one address, and a timeout | More hardening on top of ADR-0050 and ADR-0061 | S-series, TD7 |
 | 8 | The browser page gets a **local CA limited by nameConstraints** to `.local` names and private IPs, a `.local` name per device with alias probing, and a PWA | A stable HTTPS address on an iPhone that has no app | C2 / F16, TD8 |
 | 9 | Over USB, media that needs UDP falls back to a **local relay that uses only TCP** | Cable mode stays reliable | R5, R5a, TD9 |
+| 10 | **KVM**: one mouse and keyboard for every paired computer. The pointer crosses a screen edge onto the next computer, and keys follow it. It builds on decisions 1 and 2. The rules from ADR-0075 apply: trusted peers only, off by default, and no input into the secure desktop (UAC, lock screen). There is always a way back: a fixed shortcut returns the pointer home. A lost link, sleep or wake brings the pointer home and releases any held key | Owner asked for it on 2026-11-30. Sleep/wake recovery and focus pop-ups are the places TwinDesk breaks (issues #337, #327, #321, #283), so they are tested from day one | TD10; Windows W2, Linux W4, macOS W5, wire W3 |
+| 11 | **Handoff**: carry what you are doing to another device. Phase 1: a browser tab's URL and a video's position, picked up on the other device with one tap. Phase 2: a document, either as a copy or by opening the original through the session. A file path never leaves the device; only the content or a one-time handle crosses. Reading the active tab needs an OS permission (UI Automation, AT-SPI, Android Accessibility, Apple Events), so it is opt-in per app | Owner asked for it on 2026-11-30. It fits the "throw" idea: you throw the thing you were doing, not only a file | TD11; wire W3, phone W1/W6, desktop W2/W4/W5 |
 
 **For the owner to decide (TD-B):**
 
-- KVM: the pointer moves past the screen edge onto another computer. This is the least stable part of TwinDesk (issues #337, #327, #321, #283).
-- Handoff: continue a tab, video or document on another device, without its file path ever leaving the device.
 - A mesh of three or more devices.
 - The phone as a UHID keyboard, so that the phone's own keyboard layout applies.
 
@@ -60,6 +60,9 @@ reports about 147 MB of RAM; the Vutric Slint desktop app uses 6.3 MB (ADR-0030)
 
 ## Consequences
 
-- Decisions 1–9 are open backlog rows §12 TD1–TD9. Each one is built in the stream that owns it and gets its own measurement.
+- Decisions 1–11 are open backlog rows §12 TD1–TD11. Each one is built in the stream that owns it and gets its own measurement.
+- KVM (TD10) needs TD1 and TD2 first. Its targets are measured, not assumed: pointer latency on LAN, recovery after sleep/wake, and focus pop-ups on each OS.
+- Handoff (TD11) starts with tabs and video positions. Documents come later and need their own ADR on how the original is opened safely.
+- The KDE Connect scope limit in ADR-0062 is still in force for that adapter: these features use Vutric's own protocol only.
 - Decisions 3, 4 and 5 should wait for the real Wi-Fi numbers N2–N7, because they are measured against those numbers.
 - The full study, in Uzbek with file references into TwinDesk, is kept outside the repo.
