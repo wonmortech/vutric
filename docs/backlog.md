@@ -16,6 +16,7 @@ Sources:
   - [vutric-arxitektura.html](research/vutric-arxitektura.html), the state on 2026-11-18
 - [original-brief.md](research/original-brief.md)
 - How the work is split between parallel sessions: [workstreams.md](workstreams.md)
+- Projects that ideas were taken from: [references.md](references.md)
 
 ## 0. Right now (closing spike 0.2)
 
@@ -201,3 +202,21 @@ Sources:
 - The `vutric.io` domain: free on 2026-11-17, not registered.
 - Dependabot PRs #2 and #3. They are open because of a startup failure; pollster 1.0 is an API break.
 - The design brief for the ADR-0007 screens. It is kept with the design references, outside the repo.
+
+## 12. Lessons from TwinDesk (ADR-0150 accepted, ideas only, clean-room; sources in [references.md](references.md))
+
+| # | Item | Owner stream | Status |
+|---|---|---|---|
+| TD1 | Hello/welcome carry a capability set. A missing field means "cannot", and screens explain why a feature is missing | W3 | [ ] |
+| TD2 | Pointer moves are running totals in QUIC datagrams, resent at +8 and +24 ms. Clicks and keys are numbered, sent on both paths and applied exactly once | W3 + W1 (F15, ADR-0075) | [ ] |
+| TD3 | A session moves between BLE, Wi-Fi and cable without ending | W3 (R3, R4, R5, F6) | [ ] |
+| TD4 | BLE is the control channel. Wi-Fi Direct or a hotspot comes up on demand for bulk data and goes down after an idle wait | W3 + W1/W6 | [ ] |
+| TD5 | Files go in parallel ranges, hashed while streaming; the hashes travel inside the encrypted session | W3 (Rb) | [ ] |
+| TD6 | Quiet links: keep-alive slows to minutes when both sides are idle | W2 (D1) + W1 | [ ] |
+| TD7 | Pairing lockout (5 failures in 10 min), a per-address cap on unauthenticated connections, a timeout | W3 (S-series) | [ ] |
+| TD8 | Browser page: a local CA with nameConstraints (`.local`, private IPs), a `.local` name per device with alias probing, a PWA | W3 (C2, F16) | [ ] |
+| TD9 | Over USB, a local TCP-only relay when UDP cannot pass | W3 (R5, R5a) | [ ] |
+| TD10 | KVM: one mouse and keyboard across paired computers. The pointer crosses the screen edge; trusted only, off by default, no secure-desktop input, a shortcut back home, and recovery after a lost link or sleep/wake. Needs TD1 and TD2 | wire W3; Windows W2, Linux W4, macOS W5 | [ ] |
+| TD11 | Handoff: phase 1 is a tab URL and a video position; phase 2 is documents (own ADR). The file path never leaves the device, and reading the active tab is opt-in per app | wire W3; phone W1/W6; desktop W2/W4/W5 | [ ] |
+| TD-B3 | A mesh of three or more devices | owner decides | — |
+| TD-B4 | The phone as a UHID keyboard, so the phone's own layout applies | owner decides | — |
